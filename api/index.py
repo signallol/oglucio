@@ -345,5 +345,11 @@ def handle_request():
         app.logger.error(f"Error handling request: {str(e)}")
         return jsonify({'error': str(e)}), 400
 
+app.post('/api/td', (req, res) => {
+    res.json({
+        "MOTD": "<color=green>WELCOME TO OG LUCIO!</color>",
+    });
+});
+
 if __name__ == "__main__":
     app.run(debug=True, port=8080)
